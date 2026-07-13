@@ -297,6 +297,7 @@
     <div class="print-only" style="width:100%;display:flex;flex-direction:column;align-items:center">
       <div class="popt">
         <div class="poptrow"><span class="plabel">유형</span><span class="rowc" id="prTypeRow"></span></div>
+        <div class="poptrow" id="prDanRow"><span class="plabel">구구단</span><span class="rowc" id="prDanCells"></span></div>
         <div class="poptrow"><span class="plabel">쪽수</span>
           <span class="stepper"><button id="prPgMinus">−</button><span id="prPages">2</span><button id="prPgPlus">+</button></span>
           <span style="font-size:12.5px;color:var(--muted);font-weight:800">(한 장에 9문제)</span></div>
@@ -363,18 +364,25 @@
 
 /* ===== 1) 단계 정의 — kind 로 미니게임이 정해집니다. 한 줄 추가로 새 단계 ===== */
 const STAGES = [
-  { key:"hop2",  label:"2씩 뛰기",  kind:"hop",     params:{ step:2,  timesMax:6 } },
-  { key:"hop5",  label:"5씩 뛰기",  kind:"hop",     params:{ step:5,  timesMax:6 } },
-  { key:"hop10", label:"10씩 뛰기", kind:"hop",     params:{ step:10, timesMax:6 } },
-  { key:"grpA",  label:"묶어세기 ①", kind:"group",  params:{ perMax:3, groupsMax:4 } },
-  { key:"grpB",  label:"묶어세기 ②", kind:"group",  params:{ perMax:5, groupsMax:5 } },
-  { key:"arr",   label:"배열 만들기", kind:"array",  params:{ rowsMax:5, colsMax:5 } },
-  { key:"mulA",  label:"곱셈식 ①",  kind:"mulquiz", params:{ mode:"dan" } },
-  { key:"mulB",  label:"곱셈식 ②",  kind:"mulquiz", params:{ mode:"factor" } },
+  // — 개념 맛보기 (곱셈이 뭔지 손으로 먼저) —
+  { key:"hop",  label:"뛰어세기",  kind:"hop",   params:{ steps:[2,5,10], timesMax:6 } },
+  { key:"grp",  label:"묶어세기",  kind:"group", params:{ perMax:5, groupsMax:5 } },
+  { key:"arr",  label:"배열",      kind:"array", params:{ rowsMax:5, colsMax:5 } },
+  // — 구구단 (2단부터 하나씩 순서대로 열림) —
+  { key:"dan2", label:"2단", kind:"mulquiz", params:{ dan:2 } },
+  { key:"dan3", label:"3단", kind:"mulquiz", params:{ dan:3 } },
+  { key:"dan4", label:"4단", kind:"mulquiz", params:{ dan:4 } },
+  { key:"dan5", label:"5단", kind:"mulquiz", params:{ dan:5 } },
+  { key:"dan6", label:"6단", kind:"mulquiz", params:{ dan:6 } },
+  { key:"dan7", label:"7단", kind:"mulquiz", params:{ dan:7 } },
+  { key:"dan8", label:"8단", kind:"mulquiz", params:{ dan:8 } },
+  { key:"dan9", label:"9단", kind:"mulquiz", params:{ dan:9 } },
+  // — 종합 —
+  { key:"mix",  label:"섞어 곱셈", kind:"mulquiz", params:{ mode:"mixdan" } },
   // v2 예정: share(똑같이 나누기) · bag(묶어 담기) · divquiz · family(식 가족)
 ];
 const POINTS = 100;
-const DEFAULTS = { factorMax:5, easyDan:true, soundOn:true, dailyTarget:10, levelTarget:8 };
+const DEFAULTS = { factorMax:5, bMax:9, soundOn:true, dailyTarget:10, levelTarget:8 };
 
 /* ===== 2) 저장소 (배포=자동저장 / 미리보기=메모리 폴백) ===== */
 const Store = (() => {
@@ -409,7 +417,6 @@ function persist(){ Store.set(KEY, JSON.stringify(save)); }
 const dailyTarget=()=>save.settings.dailyTarget||10;
 const levelTarget=()=>save.settings.levelTarget||8;
 const dayDone=ds=>!!(save.doneDays && save.doneDays[ds]);
-function danList(){ return save.settings.easyDan ? [2,5,10] : [2,3,4,5,10]; }
 
 /* ===== 3) 공통 유틸 + 블록 친구 아트 (오리지널) ===== */
 function randInt(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
@@ -518,8 +525,9 @@ const MODES = {
   /* 뛰어세기 — N씩 M번 뛰어 별에 도착 (배수·곱셈 감각) */
   hop: {
     group:"mul", ask:"‘뛰기’를 눌러 별까지 콩콩 뛰어요! 🦘",
-    gen(stage,prev){ const step=stage.params.step; let times;
-      do { times=randInt(2, stage.params.timesMax||6); } while(prev && prev.step===step && prev.times===times);
+    gen(stage,prev){ const P=stage.params||{}; let step,times;
+      do { step=P.step||pick(P.steps||[2,5,10]); times=randInt(2, P.timesMax||6); }
+      while(prev && prev.step===step && prev.times===times);
       return { kind:"hop", step, times, answer:step*times }; },
     render(p,host){
       const wrap=h("div"); wrap.style.width="100%"; wrap.style.display="flex"; wrap.style.flexDirection="column"; wrap.style.alignItems="center"; wrap.style.gap="8px";
@@ -611,10 +619,11 @@ const MODES = {
   /* 곱셈식 — a × b = ▢ (키패드) */
   mulquiz: {
     group:"mul", ask:"숫자를 누른 뒤 ‘입력’을 눌러요 ✍️",
-    gen(stage,prev){ const md=(stage.params&&stage.params.mode)||"factor"; let a,b;
+    gen(stage,prev){ const P=stage.params||{}; const bMax=save.settings.bMax||9; let a,b;
       for(let t=0;t<30;t++){
-        if(md==="dan"){ const d=danList(); a=pick(d); b=randInt(1,9); }
-        else { const fm=save.settings.factorMax||5; a=randInt(2,fm); b=randInt(2,fm); }
+        if(P.dan){ a=P.dan; b=randInt(1,bMax); }                        // 한 단만 (2단~9단)
+        else if(P.mode==="mixdan"){ a=randInt(2,9); b=randInt(1,bMax); } // 모든 단 섞기
+        else { const fm=save.settings.factorMax||5; a=randInt(2,fm); b=randInt(2,fm); } // 작은수 자유(출력)
         if(!prev || prev.a!==a || prev.b!==b) break;
       }
       return { kind:"mulquiz", a, b, answer:a*b }; },
@@ -782,10 +791,10 @@ function renderCalendar(){
 }
 
 /* ===== 10) 출력(인쇄) 학습지 ===== */
-const PR={ type:"mulquiz", pages:2, ans:false };
+const PR={ type:"mulquiz", dan:0, pages:2, ans:false };
 const PR_TYPES=[["mulquiz","곱셈식"],["group","묶어세기"],["array","배열"]];
-function prSubtitle(){ return PR.type==="group"?"묶어세기": PR.type==="array"?"배열 세기":"곱셈식"; }
-function prParams(){ return PR.type==="group"?{perMax:5,groupsMax:5} : PR.type==="array"?{rowsMax:5,colsMax:5} : {mode:"factor"}; }
+function prSubtitle(){ return PR.type==="group"?"묶어세기": PR.type==="array"?"배열 세기": (PR.dan?PR.dan+"단":"곱셈식(섞어)"); }
+function prParams(){ return PR.type==="group"?{perMax:5,groupsMax:5} : PR.type==="array"?{rowsMax:5,colsMax:5} : (PR.dan?{dan:PR.dan}:{mode:"mixdan"}); }
 // 인쇄용 렌더러 (흑백 외곽선)
 function printEquation(p,isAns){ const svg=el("svg",{viewBox:"0 0 210 60", width:180});
   svg.appendChild(svgText(6,40, p.a+" × "+p.b+" =", {"font-size":30,"font-weight":800,fill:"#111"}));
@@ -835,8 +844,12 @@ function buildWorksheet(){
   const area=$("#printArea"); area.innerHTML="";
   area.appendChild(h("div","preview-hint","↓ 미리보기입니다. ‘인쇄 / PDF 저장’을 누르면 이 문제지가 인쇄돼요."));
   const params=prParams(); const pages=[]; let prev=null;
-  for(let pg=0; pg<PR.pages; pg++){ const probs=[];
-    for(let i=0;i<9;i++){ prev=MODES[PR.type].gen({params}, prev); probs.push(prev); }
+  for(let pg=0; pg<PR.pages; pg++){ let probs;
+    if(PR.type==="mulquiz" && PR.dan){ // 구구단 학습지 = 그 단 ×1~×9 한 장 (첫 장 순서대로, 다음 장은 섞어)
+      const bs = pg===0 ? [1,2,3,4,5,6,7,8,9] : shuffle([1,2,3,4,5,6,7,8,9]);
+      probs = bs.map(b=>({ kind:"mulquiz", a:PR.dan, b, answer:PR.dan*b }));
+    } else { probs=[];
+      for(let i=0;i<9;i++){ prev=MODES[PR.type].gen({params}, prev); probs.push(prev); } }
     pages.push(probs); }
   pages.forEach((probs,i)=>area.appendChild(makeSheet(probs, i+1, false)));
   if(PR.ans) pages.forEach((probs,i)=>area.appendChild(makeSheet(probs, i+1, true)));
@@ -846,6 +859,12 @@ function buildWorksheet(){
 function renderPrintOptions(){
   const tr=$("#prTypeRow"); tr.innerHTML="";
   PR_TYPES.forEach(([k,l])=>{ const b=h("button","pill"+(PR.type===k?" on":""),l); b.onclick=()=>{ PR.type=k; renderPrintOptions(); }; tr.appendChild(b); });
+  // 곱셈식일 때만 '구구단(섞어/2단~9단)' 선택 노출
+  const danRow=$("#prDanRow"), dc=$("#prDanCells"); dc.innerHTML="";
+  if(PR.type==="mulquiz"){ danRow.style.display="";
+    [[0,"섞어"],[2,"2단"],[3,"3단"],[4,"4단"],[5,"5단"],[6,"6단"],[7,"7단"],[8,"8단"],[9,"9단"]].forEach(([d,l])=>{
+      const b=h("button","pill"+(PR.dan===d?" on":""),l); b.onclick=()=>{ PR.dan=d; renderPrintOptions(); }; dc.appendChild(b); });
+  } else danRow.style.display="none";
   $("#prPages").textContent=PR.pages; $("#prAns").checked=PR.ans;
 }
 
@@ -871,10 +890,9 @@ function mMenu(){
   nt.innerHTML="아이 난이도·소리를 조절할 수 있어요.<br>지금 화면: <b>"+STAGES[ui.level].label+"</b>";
   p1.style.display="none"; p2.style.display="none";
   const s=save.settings;
-  addStepper(btns,"곱셈 수 범위 (가장 큰 수)", s.factorMax,
-    ()=>{ s.factorMax=Math.max(3,s.factorMax-1); persist(); mMenu(); },
-    ()=>{ s.factorMax=Math.min(9,s.factorMax+1); persist(); mMenu(); });
-  addToggle(btns,"쉬운 단만 (2·5·10단)", s.easyDan, ()=>{ s.easyDan=!s.easyDan; persist(); mMenu(); });
+  addStepper(btns,"구구단 곱하는 수 (×몇까지)", (s.bMax||9),
+    ()=>{ s.bMax=Math.max(3,(s.bMax||9)-1); persist(); mMenu(); },
+    ()=>{ s.bMax=Math.min(9,(s.bMax||9)+1); persist(); mMenu(); });
   addToggle(btns,"소리 켜기", s.soundOn, ()=>{ s.soundOn=!s.soundOn; persist(); if(s.soundOn) Sound.play("ding"); mMenu(); });
   addStepper(btns,"하루 미션 수", s.dailyTarget,
     ()=>{ s.dailyTarget=Math.max(5,s.dailyTarget-1); persist(); renderMeta(); mMenu(); },
