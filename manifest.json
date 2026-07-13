@@ -1,0 +1,17 @@
+{
+  "name": "별 곱셈·나눗셈",
+  "short_name": "별곱셈",
+  "description": "초등 저학년 곱셈 놀이 — 블록 친구와 뛰어세기·묶어세기·배열·곱셈식으로 개념부터 재미있게",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdf6ec",
+  "theme_color": "#f6a623",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
