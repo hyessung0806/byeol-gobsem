@@ -29,6 +29,7 @@
   body:not(.mode-play)    .play-only    { display:none !important; }
   body:not(.mode-print)   .print-only   { display:none !important; }
   body:not(.mode-history) .history-only { display:none !important; }
+  body:not(.mode-learn)   .learn-only   { display:none !important; }
 
   .layout { display:flex; flex-direction:column; align-items:center; gap:4px; }
   .sidebar { display:flex; flex-direction:column; align-items:center; width:100%; gap:4px; }
@@ -226,6 +227,68 @@
   .master-badge { display:inline-flex; align-items:center; gap:6px; background:#eaf1ff; color:#2f57a8;
     border:2px solid #c7d8ff; border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:800; cursor:pointer; margin:4px 0; }
 
+  /* 배우기(곱셈공부) */
+  .learn-wrap { display:flex; flex-direction:column; align-items:center; width:min(94vw,560px); gap:8px; }
+  .learn-title { font-size:19px; font-weight:900; color:var(--ink); margin-top:6px; text-align:center; }
+  .learn-title2 { font-size:18px; font-weight:900; color:var(--ink); }
+  .learn-sub { font-size:13px; font-weight:800; color:var(--muted); text-align:center; }
+  .learn-top { display:flex; align-items:center; gap:10px; width:100%; margin:2px 0; }
+  .learn-cap { min-height:24px; text-align:center; font-size:14.5px; font-weight:800; color:#6f6757; line-height:1.4; margin:2px 0; }
+  .learn-body { display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; min-height:180px; }
+  .learn-navbtns { display:flex; gap:8px; justify-content:center; margin-top:6px; width:min(94vw,360px); }
+  .learn-navbtns .btn { flex:1; }
+  .dan-pick { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; width:100%; margin:6px 0; }
+  .dan-cell { position:relative; background:#fff; border:2px solid var(--line-thin); border-radius:16px; padding:10px 4px 8px;
+    display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; min-height:96px; justify-content:center; transition:transform .05s; }
+  .dan-cell:active { transform:scale(.95); }
+  .dan-cell.done { border-color:var(--mine); background:#f0faf5; }
+  .dan-cell .dan-cap { font-size:15px; font-weight:900; color:var(--ink); }
+  .dan-cell .chk { font-size:10.5px; font-weight:900; color:var(--mine); }
+  .step-nav { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; width:100%; margin:2px 0; }
+  .step-dot { border:2px solid var(--line-thin); background:#fff; color:var(--muted); border-radius:999px;
+    padding:5px 11px; font-size:12.5px; font-weight:800; cursor:pointer; }
+  .step-dot.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .step-dot.done { border-color:var(--mine); color:var(--mine); }
+  .learn-bridge { font-size:19px; font-weight:900; color:var(--accent-2); text-align:center; min-height:26px; }
+  .learn-plates { justify-content:center; gap:8px; }
+  .learn-plates .plate { width:auto; min-width:52px; min-height:auto; padding:7px 8px; }
+  .gtable { display:flex; flex-direction:column; gap:6px; width:min(94vw,360px); }
+  .grow { display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#fff; border:2px solid var(--line-thin); border-radius:12px; padding:9px 14px; cursor:pointer; transition:transform .05s; }
+  .grow:active { transform:scale(.98); }
+  .grow.on { border-color:var(--accent); background:#fff7e6; transform:scale(1.03); }
+  .grow.cur { border-color:var(--accent-2); background:#eef4ff; }
+  .grow .eq { font-size:18px; font-weight:900; color:var(--ink); }
+  .grow .chant { font-size:15px; font-weight:800; color:var(--accent-2); }
+  .fill-box { min-width:46px; text-align:center; font-size:18px; font-weight:900; color:var(--muted);
+    border:2px dashed #cdc6b5; border-radius:8px; padding:2px 8px; }
+  .fill-box.ok { color:var(--mine); border-style:solid; border-color:var(--mine); background:#e3f6ee; }
+  .fill-choices, .maze-q { display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:6px; width:100%; }
+  .learn-q { font-size:26px; font-weight:900; color:var(--ink); text-align:center; }
+  .learn-prog { font-size:13px; font-weight:800; color:var(--muted); }
+  .learn-check-area { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .real-pic { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; max-width:min(90vw,360px); }
+  .real-emoji { font-size:34px; line-height:1.1; }
+  .match-grid { display:flex; gap:16px; justify-content:center; width:100%; }
+  .match-col { display:flex; flex-direction:column; gap:10px; }
+  .mcard { min-width:72px; padding:14px 16px; font-size:22px; font-weight:900; border-radius:14px;
+    border:2.5px solid var(--line-thin); background:#fff; color:var(--ink); cursor:pointer; text-align:center; transition:transform .05s; }
+  .mcard:active { transform:scale(.94); }
+  .mcard.sel { border-color:var(--accent); background:#fff7e6; }
+  .mcard.ok { border-color:var(--mine); background:#e3f6ee; color:var(--mine); cursor:default; }
+  .mcard.bad { border-color:var(--stamp); background:#ffe3e0; color:var(--stamp); animation:shake .35s; }
+  .maze-track { display:flex; align-items:center; gap:8px; justify-content:center; flex-wrap:wrap; margin:6px 0; }
+  .maze-step { width:34px; height:34px; border-radius:50%; border:2px solid var(--line-thin); background:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; color:var(--muted); }
+  .maze-step.done { border-color:var(--mine); background:#e3f6ee; }
+  .maze-goal { font-size:26px; }
+  .game-menu { display:flex; flex-direction:column; gap:10px; width:min(94vw,320px); margin-top:6px; }
+  .game-card { font-size:17px; padding:16px 18px; }
+  .learn-done { background:#fff; border:2px solid #f4d9a3; border-radius:18px; padding:18px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:8px; width:min(94vw,340px); }
+  .learn-done-emoji { font-size:40px; }
+  .learn-done-title { font-size:19px; font-weight:900; color:var(--ink); }
+
   /* 인쇄용 학습지 */
   #printArea { display:none; width:100%; }
   body.mode-print #printArea { display:block; margin-top:14px; }
@@ -281,6 +344,7 @@
     <header>
       <h1>별 <span class="comet">✖️</span> 곱셈</h1>
       <div class="tabs">
+        <button class="tab" id="tabLearn">📖 배우기</button>
         <button class="tab on" id="tabPlay">🎮 놀기</button>
         <button class="tab" id="tabPrint">🖨️ 출력</button>
         <button class="tab" id="tabHist">📅 기록</button>
@@ -326,6 +390,11 @@
           <div id="scPadWrap" class="scpad-wrap"><canvas id="scPad"></canvas></div>
         </div>
       </div>
+    </div>
+
+    <!-- 배우기 -->
+    <div class="learn-only" style="width:100%;display:flex;flex-direction:column;align-items:center">
+      <div id="learnHost" class="learn-wrap"></div>
     </div>
 
     <!-- 출력 -->
@@ -413,7 +482,7 @@ const STAGES = [
   // v2 예정: share(똑같이 나누기) · bag(묶어 담기) · divquiz · family(식 가족)
 ];
 const POINTS = 100;
-const DEFAULTS = { factorMax:5, bMax:9, soundOn:true, dailyTarget:10, levelTarget:8, scratchOn:true };
+const DEFAULTS = { factorMax:5, bMax:9, soundOn:true, dailyTarget:10, levelTarget:8, scratchOn:true, learnGamesOn:true };
 
 /* ===== 2) 저장소 (배포=자동저장 / 미리보기=메모리 폴백) ===== */
 const Store = (() => {
@@ -435,10 +504,11 @@ function loadSave(){
   let s=null; try { s=JSON.parse(Store.get(KEY)); } catch(e){ s=null; }
   if(!s||typeof s!=="object") s={};
   save=Object.assign({ maxLevel:0, stars:{}, score:0, streak:0, bestStreak:0, lastMissionDate:"",
-    days:{}, dayMul:{}, doneDays:{}, book:{friends:[]}, missionV:1, masterPw:"", settings:{} }, s);
+    days:{}, dayMul:{}, doneDays:{}, book:{friends:[]}, learned:{}, missionV:1, masterPw:"", settings:{} }, s);
   save.settings=Object.assign({}, DEFAULTS, save.settings||{});
   if(!save.book || typeof save.book!=="object") save.book={friends:[]};
   if(!Array.isArray(save.book.friends)) save.book.friends=[];
+  if(!save.learned || typeof save.learned!=="object") save.learned={};
   if(save.maxLevel>STAGES.length-1) save.maxLevel=STAGES.length-1;
   if(save.maxLevel<0) save.maxLevel=0;
   if(save.lastMissionDate && save.lastMissionDate!==today() && save.lastMissionDate!==yesterday()) save.streak=0;
@@ -462,17 +532,22 @@ function shade(hex,amt){ const n=parseInt(hex.slice(1),16); let r=(n>>16)&255,g=
   r=Math.round((t-r)*p)+r; g=Math.round((t-g)*p)+g; b=Math.round((t-b)*p)+b;
   return "#"+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1); }
 
-const FRIEND_COLORS={1:"#e5484d",2:"#f76b15",3:"#f5d90a",4:"#46a758",5:"#5b8def",6:"#8e4ec6",7:"#e93d82",8:"#12a594",9:"#3358d4"};
+const FRIEND_COLORS={1:"#e5484d",2:"#f76b15",3:"#f5d90a",4:"#46a758",5:"#5b8def",6:"#8e4ec6",7:"#8e4ec6",8:"#ec4899",9:"#9aa0a6"};
 function friendColor(n){ return FRIEND_COLORS[n] || "#5b8def"; }
+// 넘버블록스 색 맞춤: 1빨 2주 3노 4초 5파 6보 · 7=무지개(빨주노초파남보 7색) · 8=분홍 · 9=회색 3톤(3줄씩)
+const RAINBOW7=["#e5484d","#f76b15","#f5d90a","#46a758","#5b8def","#6746c3","#a24ec6"];
+const GREY9=["#c7ccd1","#c7ccd1","#c7ccd1","#a2a8b0","#a2a8b0","#a2a8b0","#7d838c","#7d838c","#7d838c"];
+function friendCubeColors(n){ if(n===7) return RAINBOW7; if(n===9) return GREY9; return Array(Math.max(1,n)).fill(friendColor(n)); }
 
 // 숫자 n을 n개의 단위 큐브로 그린 '블록 친구' (넘버블록스 공식 캐릭터 아님 — 자체 제작)
 function blockFriend(n, opt){
   opt=opt||{}; const u=opt.cube||24, gap=(opt.gap!=null?opt.gap:3), P=4;
   const cols=Math.max(1,Math.ceil(Math.sqrt(n))), rows=Math.ceil(n/cols);
   const W=P*2+cols*u+(cols-1)*gap, H=P*2+rows*u+(rows-1)*gap;
-  const col=opt.pal||friendColor(n), dark=shade(col,-20), lite=shade(col,28);
+  const single=opt.pal||null, cubeCols=single?null:friendCubeColors(n);
   const svg=el("svg",{viewBox:"0 0 "+W+" "+H, width:(opt.w||W), height:(opt.h||H), class:"bfriend"});
   for(let i=0;i<n;i++){ const r=Math.floor(i/cols), c=i%cols, x=P+c*(u+gap), y=P+r*(u+gap);
+    const col=single||(cubeCols&&cubeCols[i])||friendColor(n), dark=shade(col,-20), lite=shade(col,28);
     svg.appendChild(el("rect",{x,y,width:u,height:u,rx:5,ry:5,fill:col,stroke:dark,"stroke-width":1.5}));
     svg.appendChild(el("rect",{x:x+3,y:y+3,width:u*0.34,height:u*0.34,rx:2,ry:2,fill:lite,opacity:.75}));
   }
@@ -739,6 +814,274 @@ const MODES = {
   }
 };
 
+/* ===== 5-b) 배우기(곱셈공부) — 교재식 4단계 + 놀이 게임. 드릴과 분리(자체 호스트·로컬 캡션, statusEl/finishCorrect 안 씀) ===== */
+const learn = { view:"pick", dan:0, step:0, game:null };
+
+// 구구단 낭송 '글자' (소리 아님). Sino-Korean 1~81 + 곱수 연음(1·2·3만 은/는)
+const SINO=["","일","이","삼","사","오","육","칠","팔","구"];
+function sino(n){ if(n<10) return SINO[n]; const t=Math.floor(n/10), o=n%10; return (t===1?"":SINO[t])+"십"+(o?SINO[o]:""); }
+const MULT=["","일은","이는","삼은","사","오","육","칠","팔","구"];
+function readGugudan(a,b){ return sino(a)+" "+MULT[b]+" "+sino(a*b); }
+
+function learnCap(host,txt){ const c=h("div","learn-cap",txt||""); host.appendChild(c); return c; }
+// 드릴 buildChoices 클론 — learn 전용 콜백, 전역 statusEl 안 씀
+function learnChoices(host,ans,onRight,cap,spread){
+  let done=false; const wrap=h("div","choices");
+  shuffle([ans, ...distractors(ans,spread||2)]).forEach(v=>{
+    const b=h("button","choice",String(v));
+    b.onclick=()=>{ if(done) return;
+      if(v===ans){ done=true; b.classList.add("ok"); Sound.play("ding"); if(onRight) onRight(); }
+      else { b.classList.add("bad"); Sound.play("wrong"); if(cap) cap.textContent="앗, 다시 골라볼까요? 🙂"; setTimeout(()=>b.classList.remove("bad"),450); } };
+    wrap.appendChild(b);
+  });
+  host.appendChild(wrap);
+}
+function gotoDrill(dan){ const idx=STAGES.findIndex(s=>s.params && s.params.dan===dan); navTo("play"); if(idx>=0){ ui.level=idx; newProblem(); } }
+function learnDone(host,msg){
+  rainStars(24); Sound.play("win");
+  const card=h("div","learn-done");
+  card.appendChild(h("div","learn-done-emoji","🎉"));
+  card.appendChild(h("div","learn-done-title", msg||"잘했어요! ⭐"));
+  host.appendChild(card);
+  const btns=h("div","winbtns"); btns.style.maxWidth="320px"; btns.style.margin="12px auto 0";
+  const again=h("button","btn new","다시 하기"); again.onclick=()=>renderLearn();
+  const other=h("button","btn new","다른 놀이"); other.onclick=()=>{ learn.view="games"; renderLearn(); };
+  const play=h("button","btn ghost","✏️ 문제 풀기"); play.onclick=()=>gotoDrill(learn.dan);
+  btns.appendChild(again); btns.appendChild(other); btns.appendChild(play); host.appendChild(btns);
+}
+
+function renderLearn(){
+  const host=$("#learnHost"); if(!host) return; host.innerHTML="";
+  if(learn.view==="pick")  return learnPick(host);
+  if(learn.view==="study") return learnStudy(host);
+  if(learn.view==="games") return learnGamesMenu(host);
+  if(learn.view==="game")  return LEARN_GAMES[learn.game].render(learn.dan, host);
+}
+
+/* 단 선택 (2~9, 잠금 없음) */
+function learnPick(host){
+  host.appendChild(h("div","learn-title","📖 어떤 단을 배울까요?"));
+  host.appendChild(h("div","learn-sub","단을 골라 하나씩 배워요. 다 배우면 그 단 ‘문제 풀기’가 열려요! 🔓"));
+  const grid=h("div","dan-pick");
+  for(let d=2; d<=9; d++){
+    const got=!!save.learned[d];
+    const cell=h("div","dan-cell"+(got?" done":""));
+    cell.appendChild(blockFriend(d,{cube:12}));
+    cell.appendChild(h("div","dan-cap", d+"단"));
+    if(got) cell.appendChild(h("div","chk","✓ 배웠어요"));
+    cell.onclick=()=>{ learn.dan=d; learn.step=0; learn.view="study"; Sound.play("pop"); renderLearn(); };
+    grid.appendChild(cell);
+  }
+  host.appendChild(grid);
+}
+
+/* 4단계 학습 */
+function learnStudy(host){
+  const dan=learn.dan;
+  const top=h("div","learn-top");
+  const back=h("button","pill","‹ 단 고르기"); back.onclick=()=>{ learn.view="pick"; renderLearn(); };
+  top.appendChild(back); top.appendChild(h("div","learn-title2", dan+"단 배우기")); host.appendChild(top);
+  const nav=h("div","step-nav");
+  LEARN_STEPS.forEach((s,i)=>{ const dot=h("div","step-dot"+(i===learn.step?" on":"")+(i<learn.step?" done":""), (i+1)+"."+s.title);
+    dot.onclick=()=>{ learn.step=i; renderLearn(); }; nav.appendChild(dot); });
+  host.appendChild(nav);
+  const body=h("div","learn-body"); host.appendChild(body);
+  LEARN_STEPS[learn.step].render(dan, body);
+  const row=h("div","learn-navbtns");
+  if(learn.step>0){ const p=h("button","btn ghost","‹ 이전"); p.onclick=()=>{ learn.step--; renderLearn(); }; row.appendChild(p); }
+  if(learn.step<LEARN_STEPS.length-1){ const n=h("button","btn new","다음 ›"); n.onclick=()=>{ learn.step++; renderLearn(); }; row.appendChild(n); }
+  host.appendChild(row);
+}
+
+/* ① 왜 곱셈? — 덧셈을 곱셈으로 */
+function learnStepWhy(dan,host){
+  const cap=learnCap(host, "‘＋ "+dan+" 한 묶음’을 눌러 "+dan+"을 하나씩 더해 봐요!");
+  const plates=h("div","plates learn-plates"); host.appendChild(plates);
+  const eq1=h("div","arraylabel"); eq1.style.minHeight="22px"; host.appendChild(eq1);
+  const eq2=h("div","learn-bridge"); host.appendChild(eq2);
+  let k=0;
+  function refresh(){ if(k===0){ eq1.textContent=""; eq2.textContent=""; return; }
+    const sum=dan*k; eq1.textContent=Array(k).fill(dan).join(" + ")+" = "+sum;
+    eq2.innerHTML="<b>"+dan+"씩 "+k+"묶음 = "+dan+" × "+k+" = "+sum+"</b>"; }
+  const row=h("div","actions"); row.style.justifyContent="center"; row.style.flexWrap="wrap";
+  const add=h("button","btn new","＋ "+dan+" 한 묶음");
+  add.onclick=()=>{ if(k>=9) return; k++; const pl=h("div","plate filled"); pl.appendChild(blockFriend(dan,{cube:14})); plates.appendChild(pl); Sound.play("pop"); refresh();
+    if(k>=9){ add.disabled=true; cap.textContent="와! "+dan+"을 아홉 번 더했어요. ‘다음 ›’으로 가요 🦘"; } };
+  const reset=h("button","btn ghost","다시"); reset.onclick=()=>{ k=0; plates.innerHTML=""; add.disabled=false; refresh(); cap.textContent="‘＋ "+dan+" 한 묶음’을 눌러 "+dan+"을 하나씩 더해 봐요!"; };
+  row.appendChild(add); row.appendChild(reset); host.appendChild(row);
+}
+
+/* ② 몇 배 — 수직선 뛰어세기(시각만 재사용) */
+function learnStepTimes(dan,host){
+  const cap=learnCap(host, "‘"+dan+"씩 뛰기’로 수직선을 콩콩 뛰어요! 🦘");
+  const nl=h("div","numline"); nl.appendChild(h("div","nl-base")); const total=9;
+  for(let i=0;i<=total;i++){ const left=2+(i/total)*96;
+    const m=h("div","nl-mark"+(i===total?" target":"")); m.style.left=left+"%";
+    m.appendChild(h("div","nl-dot")); m.appendChild(h("div","nl-num", String(i*dan))); nl.appendChild(m);
+    if(i===total){ const st=h("div","nl-star","⭐"); st.style.left=left+"%"; nl.appendChild(st); } }
+  const hopper=h("div","hopper"); hopper.style.left="2%"; const inner=h("div","hopinner"); inner.appendChild(blockFriend(dan,{cube:14})); hopper.appendChild(inner); nl.appendChild(hopper); host.appendChild(nl);
+  const eq=h("div","learn-bridge"); host.appendChild(eq);
+  let hc=0;
+  const row=h("div","actions"); row.style.justifyContent="center"; row.style.flexWrap="wrap";
+  const btn=h("button","btn new hopbtn", dan+"씩 뛰기! 🦘");
+  btn.onclick=()=>{ if(hc>=total) return; hc++; hopper.style.left=(2+(hc/total)*96)+"%";
+    inner.classList.remove("hopping"); void inner.offsetWidth; inner.classList.add("hopping"); Sound.play("hop");
+    eq.innerHTML="<b>"+dan+"의 "+hc+"배 = "+dan+" × "+hc+" = "+(dan*hc)+"</b>";
+    cap.textContent=dan+"씩 "+hc+"번 뛰었어요!";
+    if(hc>=total){ btn.disabled=true; cap.textContent="⭐ 도착! "+dan+"단을 다 뛰었어요. ‘다음 ›’으로 가요 🎵"; } };
+  const reset=h("button","btn ghost","다시"); reset.onclick=()=>{ hc=0; hopper.style.left="2%"; btn.disabled=false; eq.textContent=""; cap.textContent="‘"+dan+"씩 뛰기’로 수직선을 콩콩 뛰어요! 🦘"; };
+  row.appendChild(btn); row.appendChild(reset); host.appendChild(row);
+}
+
+/* ③ 그림 곱셈 — 실생활(🌈 무지개 색·🐙 문어 다리 등) N의 몇 배 */
+// 단별 '실생활에 N개씩' 물건들(여러 개 — 매 문제 다른 그림) : {e 이모지, t 이름, u 단위}
+const REALWORLD={
+  2:[{e:"🚲",t:"자전거",u:"바퀴"},{e:"🐤",t:"병아리",u:"다리"},{e:"🙂",t:"얼굴",u:"눈"},{e:"🥢",t:"젓가락 한 벌",u:"막대"}],
+  3:[{e:"🚦",t:"신호등",u:"불"},{e:"🔺",t:"삼각형",u:"변"},{e:"🍙",t:"삼각김밥",u:"모서리"}],
+  4:[{e:"🚗",t:"자동차",u:"바퀴"},{e:"🐶",t:"강아지",u:"다리"},{e:"🍀",t:"네잎클로버",u:"잎"},{e:"🪑",t:"의자",u:"다리"}],
+  5:[{e:"✋",t:"손",u:"손가락"},{e:"🧤",t:"장갑",u:"손가락"},{e:"⭐",t:"별",u:"뾰족한 곳"}],
+  6:[{e:"🐜",t:"개미",u:"다리"},{e:"🐝",t:"꿀벌",u:"다리"},{e:"🐞",t:"무당벌레",u:"다리"}],
+  7:[{e:"🌈",t:"무지개",u:"색"},{e:"📅",t:"일주일",u:"날"}],
+  8:[{e:"🐙",t:"문어",u:"다리"},{e:"🕷️",t:"거미",u:"다리"}],
+  9:[{e:"🦊",t:"구미호",u:"꼬리"},{e:"⚾",t:"야구팀",u:"선수"}],
+};
+function learnStepReal(dan,host){
+  const cap=learnCap(host, "우리 둘레엔 "+dan+"개씩 있는 게 많아요! 그림으로 "+dan+"단을 익혀요 🔎");
+  const area=h("div","learn-check-area"); host.appendChild(area);
+  const objs=shuffle(REALWORLD[dan]||[{e:"🍎",t:"바구니",u:"사과"}]), ks=shuffle([2,3,4,5]);
+  const nQ=Math.min(4,Math.max(3,objs.length)); let qi=0;
+  function ask(){ area.innerHTML="";
+    if(qi>=nQ){ area.appendChild(h("div","learn-bridge","🎉 여러 그림으로 "+dan+"단을 다 익혔어요!")); cap.textContent="잘했어요!"; return; }
+    const o=objs[qi%objs.length], k=ks[qi%ks.length];
+    cap.textContent=o.e+" "+o.t+" 하나에 "+o.u+"가 "+dan+"개!";
+    const pic=h("div","real-pic"); for(let j=0;j<k;j++) pic.appendChild(h("span","real-emoji",o.e)); area.appendChild(pic);
+    area.appendChild(h("div","learn-q", o.t+" "+k+"개 → "+o.u+"는 모두?"));
+    area.appendChild(h("div","arraylabel", dan+" × "+k+" = ?"));
+    learnChoices(area, dan*k, ()=>{ qi++; setTimeout(ask,850); }, cap, dan); }
+  ask();
+}
+
+/* ④ 외우기 — 구구단표 + 낭송 글자(소리 없음) */
+function learnStepMemo(dan,host){
+  learnCap(host, "소리 내어 읽어 봐요! 줄을 누르면 커져요 🔎");
+  const table=h("div","gtable"); host.appendChild(table);
+  for(let b=1;b<=9;b++){ const row=h("div","grow");
+    row.appendChild(h("div","eq", dan+" × "+b+" = "+(dan*b)));
+    row.appendChild(h("div","chant", readGugudan(dan,b)));
+    row.onclick=()=>{ table.querySelectorAll(".grow.on").forEach(x=>x.classList.remove("on")); row.classList.add("on"); Sound.play("pop"); };
+    table.appendChild(row); }
+}
+
+/* ⑤ 확인 — 문제 몇 개 → 완료 시 잠금 해제 */
+function learnStepCheck(dan,host){
+  const cap=learnCap(host, dan+"단 확인! 답을 골라요 ✍️");
+  const prog=h("div","learn-prog"); host.appendChild(prog);
+  const area=h("div","learn-check-area"); host.appendChild(area);
+  const qs=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4); let qi=0;
+  function ask(){ area.innerHTML=""; if(qi>=qs.length){ prog.textContent=""; learnComplete(dan); return; }
+    prog.textContent="문제 "+(qi+1)+" / "+qs.length; const b=qs[qi];
+    area.appendChild(h("div","learn-q", dan+" × "+b+" = ?"));
+    const hint=h("div","eqhint"); hint.appendChild(blockFriend(dan,{cube:12})); const x=h("div",null,"✖️"); x.style.fontSize="16px"; hint.appendChild(x); hint.appendChild(blockFriend(b,{cube:12})); area.appendChild(hint);
+    learnChoices(area, dan*b, ()=>{ qi++; cap.textContent="정답이에요! 🎉"; setTimeout(ask,700); }, cap, dan); }
+  ask();
+}
+
+/* 완료: 잠금 해제 + 축하(드릴 showWin 안 씀) */
+function learnComplete(dan){
+  save.learned[dan]=true;
+  const idx=STAGES.findIndex(s=>s.params && s.params.dan===dan);
+  if(idx>=0) save.maxLevel=Math.max(save.maxLevel, idx);
+  persist(); renderStrip();
+  const host=$("#learnHost"); host.innerHTML=""; rainStars(24); Sound.play("win");
+  const card=h("div","learn-done");
+  card.appendChild(h("div","learn-done-emoji","🌟"));
+  card.appendChild(h("div","learn-done-title", dan+"단을 다 배웠어요!"));
+  card.appendChild(blockFriend(dan,{cube:22}));
+  card.appendChild(h("div","unlock","🔓 이제 ["+dan+"단] 문제 풀기가 열렸어요!"));
+  host.appendChild(card);
+  const btns=h("div","winbtns"); btns.style.maxWidth="320px"; btns.style.margin="14px auto 0";
+  const play=h("button","btn new","✏️ 이제 "+dan+"단 문제 풀기 →"); play.onclick=()=>gotoDrill(dan); btns.appendChild(play);
+  if(save.settings.learnGamesOn!==false){ const g=h("button","btn new","🎲 "+dan+"단 놀이 하기"); g.onclick=()=>{ learn.view="games"; renderLearn(); }; btns.appendChild(g); }
+  const more=h("button","btn ghost","다른 단 배우기"); more.onclick=()=>{ learn.view="pick"; renderLearn(); }; btns.appendChild(more);
+  host.appendChild(btns);
+}
+
+/* 놀이 게임 메뉴 */
+function learnGamesMenu(host){
+  const top=h("div","learn-top"); const back=h("button","pill","‹ 단 고르기"); back.onclick=()=>{ learn.view="pick"; renderLearn(); };
+  top.appendChild(back); top.appendChild(h("div","learn-title2", learn.dan+"단 놀이")); host.appendChild(top);
+  learnCap(host, "놀이를 골라요! 🎲");
+  const wrap=h("div","game-menu");
+  Object.keys(LEARN_GAMES).forEach(k=>{ const b=h("button","btn new game-card", LEARN_GAMES[k].title); b.onclick=()=>{ learn.game=k; learn.view="game"; renderLearn(); }; wrap.appendChild(b); });
+  host.appendChild(wrap);
+}
+function gameTop(host,titleTxt){ const top=h("div","learn-top"); const back=h("button","pill","‹ 놀이 고르기"); back.onclick=()=>{ learn.view="games"; renderLearn(); };
+  top.appendChild(back); top.appendChild(h("div","learn-title2", titleTxt)); host.appendChild(top); }
+
+/* ⓐ 10칸 곱셈표 채우기 */
+function gameFill(dan,host){
+  gameTop(host, dan+"단 곱셈표 채우기");
+  const cap=learnCap(host, "빈 칸(▢)에 알맞은 답을 골라요!");
+  const table=h("div","gtable"); host.appendChild(table); const rows=[];
+  for(let b=1;b<=9;b++){ const row=h("div","grow"); row.appendChild(h("div","eq", dan+" × "+b+" =")); const box=h("div","fill-box","▢"); row.appendChild(box); rows.push({row,b,box}); table.appendChild(row); }
+  const choiceHost=h("div","fill-choices"); host.appendChild(choiceHost); let i=0;
+  function step(){ rows.forEach(r=>r.row.classList.remove("cur")); choiceHost.innerHTML="";
+    if(i>=rows.length){ learnDone(host, dan+"단 곱셈표를 완성했어요! 🎉"); return; }
+    const r=rows[i]; r.row.classList.add("cur"); cap.textContent=dan+" × "+r.b+" = ?";
+    learnChoices(choiceHost, dan*r.b, ()=>{ r.box.textContent=dan*r.b; r.box.classList.add("ok"); r.row.classList.remove("cur"); i++; setTimeout(step,500); }, cap, dan); }
+  step();
+}
+
+/* ⓑ 짝 맞추기 */
+function gameMatch(dan,host){
+  gameTop(host, dan+"단 짝 맞추기");
+  const cap=learnCap(host, "곱셈식을 누르고, 같은 답을 눌러요! 🃏");
+  const bs=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4);
+  const board=h("div","match-grid"); host.appendChild(board);
+  const exprs=bs.map(b=>({label:dan+"×"+b, val:dan*b}));
+  const ansArr=shuffle(bs.map(b=>({label:String(dan*b), val:dan*b})));
+  let sel=null, matched=0;
+  function card(item,kind){ const c=h("div","mcard "+kind, item.label); c.dataset.val=item.val;
+    c.onclick=()=>{ if(c.classList.contains("ok")) return;
+      if(kind==="expr"){ board.querySelectorAll(".mcard.expr.sel").forEach(x=>x.classList.remove("sel")); c.classList.add("sel"); sel=c; Sound.play("pop"); return; }
+      if(!sel){ cap.textContent="먼저 곱셈식을 골라요!"; return; }
+      if(Number(sel.dataset.val)===item.val){ sel.classList.add("ok"); c.classList.add("ok"); sel.classList.remove("sel"); sel=null; Sound.play("ding"); matched++;
+        if(matched>=exprs.length){ setTimeout(()=>learnDone(host, dan+"단 짝을 다 맞췄어요! 🎉"),450); } }
+      else { const s=sel; c.classList.add("bad"); s.classList.add("bad"); s.classList.remove("sel"); sel=null; Sound.play("wrong"); setTimeout(()=>{ c.classList.remove("bad"); s.classList.remove("bad"); },450); } };
+    return c; }
+  const colE=h("div","match-col"); exprs.forEach(e=>colE.appendChild(card(e,"expr")));
+  const colA=h("div","match-col"); ansArr.forEach(a=>colA.appendChild(card(a,"ans")));
+  board.appendChild(colE); board.appendChild(colA);
+}
+
+/* ⓒ 정답 미로 */
+function gameMaze(dan,host){
+  gameTop(host, dan+"단 정답 미로");
+  const cap=learnCap(host, "정답 갈래를 따라 🌰 창고까지 가요!");
+  const steps=4; const track=h("div","maze-track"); const dots=[];
+  for(let i=0;i<steps;i++){ const s=h("div","maze-step","•"); track.appendChild(s); dots.push(s); }
+  track.appendChild(h("div","maze-goal","🌰")); host.appendChild(track);
+  const qHost=h("div","maze-q"); host.appendChild(qHost);
+  const bs=shuffle([2,3,4,5,6,7,8,9]).slice(0,steps); let i=0;
+  function ask(){ qHost.innerHTML=""; if(i>=steps){ learnDone(host, dan+"단 미로를 통과했어요! 🎉"); return; }
+    const b=bs[i]; qHost.appendChild(h("div","learn-q", dan+" × "+b+" = ?")); cap.textContent="정답 갈래를 골라요! ("+(i+1)+"/"+steps+")";
+    learnChoices(qHost, dan*b, ()=>{ dots[i].classList.add("done"); dots[i].textContent="👣"; i++; setTimeout(ask,500); }, cap, dan); }
+  ask();
+}
+
+const LEARN_STEPS = [
+  { key:"why",   title:"왜?",   render:learnStepWhy },
+  { key:"times", title:"몇 배", render:learnStepTimes },
+  { key:"real",  title:"그림",  render:learnStepReal },
+  { key:"memo",  title:"외우기", render:learnStepMemo },
+  { key:"check", title:"확인",   render:learnStepCheck },
+];
+const LEARN_GAMES = {
+  fill:  { title:"🔢 곱셈표 채우기", render:gameFill },
+  match: { title:"🃏 짝 맞추기",     render:gameMatch },
+  maze:  { title:"🌰 정답 미로",     render:gameMaze },
+};
+
 /* ===== 6) 풀기 흐름 ===== */
 function newProblem(){
   ui.level=Math.min(Math.max(0,ui.level),STAGES.length-1);
@@ -835,11 +1178,13 @@ function burstStars(count){ rainStars(count||10); }
 /* ===== 9) 화면 전환 + 기록(도감 + 도장판) ===== */
 let calY, calM;
 function navTo(name){
-  document.body.classList.remove("mode-play","mode-print","mode-history");
+  document.body.classList.remove("mode-play","mode-print","mode-history","mode-learn");
   document.body.classList.add("mode-"+name);
   $("#tabPlay").classList.toggle("on",name==="play");
+  $("#tabLearn").classList.toggle("on",name==="learn");
   $("#tabPrint").classList.toggle("on",name==="print");
   $("#tabHist").classList.toggle("on",name==="history");
+  if(name==="learn"){ renderStrip(); renderLearn(); }
   if(name==="history"){ const d=new Date(); calY=d.getFullYear(); calM=d.getMonth(); renderHistory(); }
   if(name==="play" && typeof Pad!=="undefined"){ requestAnimationFrame(Pad.size); } // 화면 보이면 연습장 크기 재계산
 }
@@ -980,6 +1325,7 @@ function mMenu(){
     ()=>{ s.bMax=Math.max(3,(s.bMax||9)-1); persist(); mMenu(); },
     ()=>{ s.bMax=Math.min(9,(s.bMax||9)+1); persist(); mMenu(); });
   addToggle(btns,"소리 켜기", s.soundOn, ()=>{ s.soundOn=!s.soundOn; persist(); if(s.soundOn) Sound.play("ding"); mMenu(); });
+  addToggle(btns,"배우기 놀이 게임", s.learnGamesOn!==false, ()=>{ s.learnGamesOn=!(s.learnGamesOn!==false); persist(); mMenu(); });
   addStepper(btns,"하루 미션 수", s.dailyTarget,
     ()=>{ s.dailyTarget=Math.max(5,s.dailyTarget-1); persist(); renderMeta(); mMenu(); },
     ()=>{ s.dailyTarget=Math.min(40,s.dailyTarget+1); persist(); renderMeta(); mMenu(); });
@@ -1056,6 +1402,7 @@ function bindLongPress(elm,fn,ms){
 
 /* ===== 12) 시작 ===== */
 $("#tabPlay").onclick=()=>navTo("play");
+$("#tabLearn").onclick=()=>navTo("learn");
 $("#tabPrint").onclick=()=>{ navTo("print"); renderPrintOptions(); };
 $("#tabHist").onclick=()=>navTo("history");
 $("#skipBtn").onclick=newProblem;
